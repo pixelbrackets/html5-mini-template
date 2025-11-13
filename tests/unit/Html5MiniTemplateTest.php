@@ -1,11 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 use Pixelbrackets\Html5MiniTemplate\Html5MiniTemplate;
 use PHPUnit\Framework\TestCase;
 
 class Html5MiniTemplateTest extends TestCase
 {
-    public function testExampleTemplate()
+    public function testExampleTemplate(): void
     {
         $document = \Pixelbrackets\Html5MiniTemplate\Html5MiniTemplate::getTemplate();
 
@@ -19,7 +21,7 @@ class Html5MiniTemplateTest extends TestCase
     /**
      * Not setting any options should behave the same as testExampleTemplate()
      */
-    public function testContentNotSet()
+    public function testContentNotSet(): void
     {
         $template = new \Pixelbrackets\Html5MiniTemplate\Html5MiniTemplate();
 
@@ -32,7 +34,7 @@ class Html5MiniTemplateTest extends TestCase
         $this->assertStringContainsString('stylesheet.css', $document);
     }
 
-    public function testContentEmpty()
+    public function testContentEmpty(): void
     {
         $template = new \Pixelbrackets\Html5MiniTemplate\Html5MiniTemplate();
 
@@ -46,7 +48,7 @@ class Html5MiniTemplateTest extends TestCase
         $this->assertStringNotContainsString('stylesheet.css', $document);
     }
 
-    public function testContentOverwrite()
+    public function testContentOverwrite(): void
     {
         $template = new \Pixelbrackets\Html5MiniTemplate\Html5MiniTemplate();
 
@@ -59,7 +61,7 @@ class Html5MiniTemplateTest extends TestCase
         $this->assertStringNotContainsString('stylesheet.css', $document);
     }
 
-    public function testTitleOverwrite()
+    public function testTitleOverwrite(): void
     {
         $template = new \Pixelbrackets\Html5MiniTemplate\Html5MiniTemplate();
 
@@ -85,7 +87,7 @@ class Html5MiniTemplateTest extends TestCase
         $this->assertStringContainsString('<title>Redirect</title>', $document);
     }
 
-    public function testStylesheetOverwrite()
+    public function testStylesheetOverwrite(): void
     {
         $template = new \Pixelbrackets\Html5MiniTemplate\Html5MiniTemplate();
         $document = $template->getMarkup();
@@ -113,7 +115,7 @@ class Html5MiniTemplateTest extends TestCase
         $this->assertStringNotContainsString('stylesheet.css', $document);
     }
 
-    public function testAdditionalMetadata()
+    public function testAdditionalMetadata(): void
     {
         $template = new \Pixelbrackets\Html5MiniTemplate\Html5MiniTemplate();
         $template->setContent('');
@@ -122,7 +124,7 @@ class Html5MiniTemplateTest extends TestCase
         $this->assertStringContainsString('canonical', $document);
     }
 
-    public function testFluentInterface()
+    public function testFluentInterface(): void
     {
         $document = (new \Pixelbrackets\Html5MiniTemplate\Html5MiniTemplate())
             ->setStylesheet('/style.css')

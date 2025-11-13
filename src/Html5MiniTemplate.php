@@ -1,22 +1,22 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pixelbrackets\Html5MiniTemplate;
 
 class Html5MiniTemplate
 {
     /**
      * The HTML5 template
-     *
-     * @var string
      */
-    protected $markup = '';
+    protected string $markup = '';
 
     /**
      * Stylesheet preselection
      *
-     * @var array<string>
+     * @var array<string, string>
      */
-    protected $listOfStylesheets = [
+    protected array $listOfStylesheets = [
         'barebone' => 'https://cdn.jsdelivr.net/gh/pixelbrackets/barebone-stylesheet@1.2/dist/barebone.min.css',
         'bootstrap' => 'https://cdn.jsdelivr.net/gh/twbs/bootstrap@4.3/dist/css/bootstrap.min.css',
         'example' => '/assets/css/stylesheet.css?v=1',
@@ -31,41 +31,31 @@ class Html5MiniTemplate
 
     /**
      * The document title
-     *
-     * @var string
      */
-    protected $title = '';
+    protected string $title = '';
 
     /**
      * The linked stylesheet
-     *
-     * @var string
      */
-    protected $stylesheet = '';
+    protected string $stylesheet = '';
 
     /**
      * The stylesheet render type
-     *
-     * @var string
      */
-    protected $stylesheetMode = self::STYLE_LINK;
+    protected string $stylesheetMode = self::STYLE_LINK;
 
     /**
      * Additional metadata in the document head
-     *
-     * @var string
      */
-    protected $additionalMetadata = '';
+    protected string $additionalMetadata = '';
 
     /**
      * The documents main content
-     *
-     * @var string|null
      */
-    protected $content;
+    protected ?string $content = null;
 
-    const STYLE_LINK = 'link';
-    const STYLE_INLINE = 'inline';
+    public const STYLE_LINK = 'link';
+    public const STYLE_INLINE = 'inline';
 
     /**
      * Mini Template
@@ -79,10 +69,8 @@ class Html5MiniTemplate
 
     /**
      * Process all changes like custom content
-     *
-     * @return string
      */
-    protected function parseMarkup()
+    protected function parseMarkup(): string
     {
         $markup = $this->markup;
         $content = $this->content;
@@ -124,7 +112,7 @@ class Html5MiniTemplate
      * Wrap file_get_contents function and throw errors if needed
      *
      * @param string $file File-URI to read its content from
-     * @return string
+     * @throws \RuntimeException
      */
     protected function getFileContent(string $file): string
     {
@@ -136,10 +124,8 @@ class Html5MiniTemplate
 
     /**
      * Get markup of HTML5 document
-     *
-     * @return string
      */
-    public function getMarkup()
+    public function getMarkup(): string
     {
         return $this->parseMarkup();
     }
@@ -147,9 +133,9 @@ class Html5MiniTemplate
     /**
      * Get example template
      *
-     * @return string
+     * @throws \RuntimeException
      */
-    public static function getTemplate()
+    public static function getTemplate(): string
     {
         if (($content = file_get_contents(__DIR__ . '/../resources/template.html')) === false) {
             throw new \RuntimeException('Can not access file to read its content');
@@ -162,9 +148,8 @@ class Html5MiniTemplate
      * Set title
      *
      * @param string $title Set document title, description and header
-     * @return Html5MiniTemplate
      */
-    public function setTitle($title)
+    public function setTitle(string $title): self
     {
         $this->title = $title;
         return $this;
@@ -172,10 +157,8 @@ class Html5MiniTemplate
 
     /**
      * Get title
-     *
-     * @return string
      */
-    protected function getTitle()
+    protected function getTitle(): string
     {
         if (false === empty($this->title)) {
             return $this->title;
@@ -192,9 +175,8 @@ class Html5MiniTemplate
      * @param string $stylesheet Use keywords for one of the preselected stylesheets
      * (see $listOfStylesheets, eg. »skeleton«), an empty string to remove the
      * style tag or the URL to any other existing stylesheet (eg. »/styles.css«)
-     * @return Html5MiniTemplate
      */
-    public function setStylesheet($stylesheet)
+    public function setStylesheet(string $stylesheet): self
     {
         $this->stylesheet = $stylesheet;
         return $this;
@@ -210,9 +192,8 @@ class Html5MiniTemplate
      * its content rendered inline in a STYLE-tag.
      *
      * @param string $mode Set render mode, either Html5MiniTemplate::STYLE_LINK or Html5MiniTemplate::STYLE_INLINE
-     * @return Html5MiniTemplate
      */
-    public function setStylesheetMode($mode)
+    public function setStylesheetMode(string $mode): self
     {
         $this->stylesheetMode = $mode;
         return $this;
@@ -220,20 +201,16 @@ class Html5MiniTemplate
 
     /**
      * Get stylesheet URL
-     *
-     * @return string
      */
-    protected function getStylesheetUrl()
+    protected function getStylesheetUrl(): string
     {
         return $this->listOfStylesheets[$this->stylesheet] ?? $this->stylesheet;
     }
 
     /**
      * Get stylesheet content and cache it in filesystem
-     *
-     * @return string
      */
-    protected function getStylesheetContent()
+    protected function getStylesheetContent(): string
     {
         $stylesheetUrl = $this->getStylesheetUrl();
 
@@ -259,9 +236,8 @@ class Html5MiniTemplate
      * Set any additional metadata like metatags or link references.
      *
      * @param string $metadata Additional metadata for document head
-     * @return Html5MiniTemplate
      */
-    public function setAdditionalMetadata($metadata)
+    public function setAdditionalMetadata(string $metadata): self
     {
         $this->additionalMetadata = $metadata;
         return $this;
@@ -271,9 +247,8 @@ class Html5MiniTemplate
      * Set markup for document body
      *
      * @param string $text Markup for document body
-     * @return Html5MiniTemplate
      */
-    public function setContent($text)
+    public function setContent(string $text): self
     {
         $this->content = $text;
         return $this;
