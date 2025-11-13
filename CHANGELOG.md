@@ -1,5 +1,10 @@
 # Changelog
 
+2025-11-13 Dan Kleine <mail@pixelbrackets.de>
+
+  * 2.4.0
+  * FEATURE Upgrade CI test packages
+
 2022-11-10 Dan Untenzu <mail@pixelbrackets.de>
 
   * 2.3.0
