@@ -29,6 +29,22 @@ See [»Usage«](#usage) for some examples.
 
 The package follows the KISS principle.
 
+### When to Use This
+
+Use HTML5 Mini Template when you need to:
+
+- Generate a simple HTML page without template files or a template engine
+- Return HTML responses from a PHP script with minimal setup
+- Create single-serving pages (status, error, placeholder) programmatically
+- Avoid adding template engine dependencies for trivial HTML output
+
+You might want to use an alternative if you need:
+
+- Multiple templates or layouts → use [Twig](https://twig.symfony.com/) or [Blade](https://laravel.com/docs/blade)
+- Template variables, loops, conditionals → use [slim/php-view](https://packagist.org/packages/slim/php-view)
+- A full frontend build system → use a static site generators like Hugo or Jekyll
+- Complex multi-page sites → use a framework with proper templating
+
 ## Webapp
 
 This package is used on [html5example.com](https://html5example.com/).
@@ -95,6 +111,17 @@ mirrored to GitLab)
    echo \Pixelbrackets\Html5MiniTemplate\Html5MiniTemplate::getTemplate();
    ```
 
+Common Use Cases:
+
+- Status pages - Generate "All Systems Operational" or maintenance pages
+- Error pages - Create custom 404, 500, or maintenance error responses
+- CLI tool HTML output - Wrap command-line tool output in viewable HTML
+- Build artifacts - Generate HTML reports, coverage summaries, or changelogs
+- Email templates - Create simple HTML emails without a template engine
+- API documentation landing pages - Quick index pages for API endpoints
+- Placeholder pages - "Coming soon" or "Under construction" pages
+- Print-friendly output - Convert data to styled, printable HTML documents
+
 ### Options
 
 - `setContent()` (*string*) the message to show, any HTML string to set
@@ -137,7 +164,7 @@ The GNU General Public License can be found at http://www.gnu.org/copyleft/gpl.h
 
 ## Author
 
-Dan Untenzu (<mail@pixelbrackets.de> / [@pixelbrackets](https://pixelbrackets.de))
+Dan Kleine (<mail@pixelbrackets.de> / [@pixelbrackets](https://pixelbrackets.de))
 
 ## Changelog
 
