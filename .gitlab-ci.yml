@@ -18,48 +18,30 @@ before_script:
 
 ### JOBS ###
 
-job_lint_app: &definition_lint_app
+job_lint_app:
   stage: lint
+  image: php:${PHP_VERSION}-cli-alpine
+  parallel:
+    matrix:
+      - PHP_VERSION: ['8.1', '8.2', '8.3', '8.4', '8.5']
   script:
     - composer require --dev friendsofphp/php-cs-fixer:^3.0 php-parallel-lint/php-parallel-lint:^1.0
     - vendor/bin/php-cs-fixer -vvv fix . --dry-run --diff --using-cache=no --rules=@PSR2
     - vendor/bin/parallel-lint --exclude vendor .
+  rules:
+    - if: $PHP_VERSION == "8.5"
+      allow_failure: true
+    - when: always
 
-job_lint_app_php81:
-  <<: *definition_lint_app
-  image: php:8.1-cli-alpine
-
-job_lint_app_php82:
-  <<: *definition_lint_app
-  image: php:8.2-cli-alpine
-
-job_lint_app_php84:
-  <<: *definition_lint_app
-  image: php:8.4-cli-alpine
-
-job_lint_app_php85:
-  <<: *definition_lint_app
-  image: php:8.5-cli-alpine
-  allow_failure: true
-
-job_test_app: &definition_test_app
+job_test_app:
   stage: test
+  image: php:${PHP_VERSION}-cli-alpine
+  parallel:
+    matrix:
+      - PHP_VERSION: ['8.1', '8.2', '8.3', '8.4', '8.5']
   script:
     - composer test
-
-job_test_app_php81:
-  <<: *definition_test_app
-  image: php:8.1-cli-alpine
-
-job_test_app_php82:
-  <<: *definition_test_app
-  image: php:8.2-cli-alpine
-
-job_test_app_php84:
-  <<: *definition_test_app
-  image: php:8.4-cli-alpine
-
-job_test_app_php85:
-  <<: *definition_test_app
-  image: php:8.5-cli-alpine
-  allow_failure: true
+  rules:
+    - if: $PHP_VERSION == "8.5"
+      allow_failure: true
+    - when: always
