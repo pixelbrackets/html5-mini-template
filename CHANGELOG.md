@@ -1,9 +1,11 @@
 # Changelog
 
-2025-11-13 Dan Kleine <mail@pixelbrackets.de>
+2026-02-03 Dan Kleine <mail@pixelbrackets.de>
 
   * 2.4.0
-  * FEATURE Upgrade CI test packages
+  * FEATURE Update shortlinked CSS frameworks
+  * FEATURE Enhance code style
+  * FEATURE Update CI test packages
 
 2022-11-10 Dan Untenzu <mail@pixelbrackets.de>
 
