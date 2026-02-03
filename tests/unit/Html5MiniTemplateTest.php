@@ -113,6 +113,13 @@ class Html5MiniTemplateTest extends TestCase
         $template->setStylesheet('');
         $document = $template->getMarkup();
         $this->assertStringNotContainsString('stylesheet.css', $document);
+
+        // inline mode
+        $template->setStylesheet('skeleton');
+        $template->setStylesheetMode(Html5MiniTemplate::STYLE_INLINE);
+        $document = $template->getMarkup();
+        $this->assertStringContainsString('<style>', $document);
+        $this->assertStringNotContainsString('<link rel="stylesheet"', $document);
     }
 
     public function testAdditionalMetadata(): void
