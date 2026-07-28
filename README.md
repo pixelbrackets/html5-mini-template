@@ -148,6 +148,8 @@ Common Use Cases:
   (using the constant `Html5MiniTemplate::STYLE_INLINE`)
 - `setTitle()` (*string*) the document title – if empty, then the first H1
   headline found in the main content is used as title instead
+- `setLanguage()` (*string*) the document language, eg. `en` or `de` - sets the
+  `lang` attribute of the `html` tag, defaults to `en`
 - `setAdditionalMetadata()` (*string*) any additional metadata like metatags,
   custom styles or link references like a canonical link
   - ⚠️ Usage of this option is an indicator that the given use case is too

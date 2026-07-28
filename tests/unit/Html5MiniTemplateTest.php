@@ -87,6 +87,21 @@ class Html5MiniTemplateTest extends TestCase
         $this->assertStringContainsString('<title>Redirect</title>', $document);
     }
 
+    public function testLanguageOverwrite(): void
+    {
+        $template = new \Pixelbrackets\Html5MiniTemplate\Html5MiniTemplate();
+
+        // default: language set in template
+        $template->setContent('Message');
+        $document = $template->getMarkup();
+        $this->assertStringContainsString('<html lang="en">', $document);
+
+        // set language
+        $template->setLanguage('de');
+        $document = $template->getMarkup();
+        $this->assertStringContainsString('<html lang="de">', $document);
+    }
+
     public function testStylesheetOverwrite(): void
     {
         $template = new \Pixelbrackets\Html5MiniTemplate\Html5MiniTemplate();

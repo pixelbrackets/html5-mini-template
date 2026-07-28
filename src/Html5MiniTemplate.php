@@ -35,6 +35,11 @@ class Html5MiniTemplate
     protected string $title = '';
 
     /**
+     * The document language
+     */
+    protected string $language = '';
+
+    /**
      * The linked stylesheet
      */
     protected string $stylesheet = '';
@@ -80,6 +85,11 @@ class Html5MiniTemplate
         // No message set = early return example template
         if ($content === null) {
             return self::getTemplate();
+        }
+
+        // Document language
+        if ($this->language !== '') {
+            $markup = preg_replace('/<html lang="(.*?)">/', '<html lang="' . htmlspecialchars($this->language) . '">', $markup);
         }
 
         // Title
@@ -172,6 +182,17 @@ class Html5MiniTemplate
         // Fallback: First headline in document
         preg_match('/(?s)(?<=<h1>)(.+?)(?=<\/h1>)/', $this->content, $headline);
         return $headline[0] ?? '';
+    }
+
+    /**
+     * Set language
+     *
+     * @param string $language Set document language, eg. »en« or »de«
+     */
+    public function setLanguage(string $language): self
+    {
+        $this->language = $language;
+        return $this;
     }
 
     /**
