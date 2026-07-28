@@ -69,6 +69,8 @@ class Html5MiniTemplate
 
     /**
      * Process all changes like custom content
+     *
+     * @throws \RuntimeException
      */
     protected function parseMarkup(): string
     {
@@ -101,8 +103,12 @@ class Html5MiniTemplate
         $markup = preg_replace('/<\/head>/', $this->additionalMetadata . '</head>', $markup);
 
         // Content
-        /** @var string $markup */
         $markup = preg_replace('/<body>(.*?)<\/body>/is', '<body>' . $content . '</body>', $markup);
+
+        // Catch any parsing errors
+        if ($markup === null) {
+            throw new \RuntimeException('Failed to parse template markup: ' . preg_last_error_msg());
+        }
 
         // That's it
         return $markup;
@@ -141,7 +147,6 @@ class Html5MiniTemplate
             throw new \RuntimeException('Can not access file to read its content');
         }
         return $content;
-
     }
 
     /**
