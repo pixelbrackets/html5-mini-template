@@ -1,9 +1,12 @@
 ### GENERAL ###
 
-image: php:8.3-cli-alpine
+variables:
+  PHP_VERSION: '8.3'
+
+image: php:${PHP_VERSION}-cli-alpine
 
 cache:
-  key: ${CI_COMMIT_REF_SLUG}
+  key: ${CI_COMMIT_REF_SLUG}-${PHP_VERSION}
   paths:
     - vendor/
 
