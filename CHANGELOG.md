@@ -1,5 +1,12 @@
 # Changelog
 
+2026-07-28 Dan Kleine <mail@pixelbrackets.de>
+
+  * 2.5.0
+  * FEATURE Set document language
+  * FEATURE Catch/Throw parsing errors
+  * FEATURE Add more example markup
+
 2026-02-03 Dan Kleine <mail@pixelbrackets.de>
 
   * 2.4.0

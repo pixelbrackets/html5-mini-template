@@ -64,6 +64,10 @@ to pass a custom title.
 
 ## Installation
 
+```
+composer require pixelbrackets/html5-mini-template
+```
+
 Packagist Entry https://packagist.org/packages/pixelbrackets/html5-mini-template/
 
 ## Source
@@ -91,7 +95,7 @@ mirrored to GitLab)
    and save the document into a file
    ```php
    $template = new \Pixelbrackets\Html5MiniTemplate\Html5MiniTemplate();
-   $template->setStylesheet('barbone');
+   $template->setStylesheet('barebone');
    $template->setContent('<h1>Index</h1><p>Nothing to see here</p>');
    file_put_contents('/var/www/example/index.html', $template->getMarkup());
    ```
